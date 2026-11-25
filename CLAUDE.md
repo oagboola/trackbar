@@ -26,7 +26,7 @@ Trackbar is a learning project intended to help become an AI-native engineer wit
 
 ## Stack and structure
 
-TypeScript, Next.js, NestJS and PostgreSQL. ORM TBD
+TypeScript, Next.js (UI only), NestJS (modular monolith; holds all business logic), PostgreSQL via Prisma. npm workspaces: `apps/web`, `apps/api`, `packages/`. Decisions are recorded in `docs/adr/`.
 
 ## Commands
 
