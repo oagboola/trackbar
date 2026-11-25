@@ -18,7 +18,7 @@ Trackbar is a learning project intended to help become an AI-native engineer wit
 
 - Money is stored and computed as integer minor units (e.g. pence) with an ISO 4217 currency code. Never use floating point for money. When splitting, the parts must sum exactly to the total. Assign leftover minor units deterministically.
 - Do not mix up personal finances with group membership finances.
-- Reads and writes should be done on the server authorised by the user which is determined via the request session confirming that they own it and scoped to their personal or household ownership as the case may be
+- Reads and writes should be done on the server authorised by the user which is determined via the request session confirming that they own it and scoped to their personal or group (referred to as cluster) ownership as the case may be
 - Never silently combine different currencies. Users must authorise if currencies should be combined and at which rate
 - Use deterministic application logic for balances, permissions and financial calculations.
 - Design asynchronous consumers for at-least-once delivery and idempotency; do not assume exactly-once processing. Do not mistake recurring bills for duplicate bills. The database should enforce idempotency through a unique constraint
