@@ -26,11 +26,19 @@ Trackbar is a learning project intended to help become an AI-native engineer wit
 
 ## Stack and structure
 
-TypeScript, Next.js (UI only), NestJS (modular monolith; holds all business logic), PostgreSQL via Prisma. npm workspaces: `apps/web`, `apps/api`, `packages/`. Decisions are recorded in `docs/adr/`.
+This repo is the **API**: NestJS (modular monolith; holds all business logic) with PostgreSQL via Prisma, in TypeScript. The Next.js UI is a separate repo, `../trackbar-web` (ADR-004). The OpenAPI description is the contract between them. Project-wide docs live here: `docs/domain-model.md`, `docs/adr/`, `docs/architecture.drawio`. NestJS and Prisma notes: @AGENTS.md
 
 ## Commands
 
-TBD once the app is scaffolded: install, run, test, lint, migrate.
+Node 24.15+ (see `.nvmrc`). Copy `.env.example` to `.env` first.
+
+- `npm install`
+- `npm run db:up` / `npm run db:down`: start or stop Postgres (Docker, host port 5433)
+- `npm run db:migrate`: create and apply a Prisma migration after editing `prisma/schema.prisma`
+- `npm run dev`: API on http://localhost:3001
+- `npm test`: unit tests. `npm run test:e2e`: e2e tests (needs `db:up`)
+- e2e tests use the separate `trackbar_test` database (`.env.test`) and refuse to run against any database not ending in `_test`. If it's missing on an old Docker volume: `npm run db:test:create`
+- `npm run lint`, `npm run build`
 
 ## Out of scope / avoid
 

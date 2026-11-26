@@ -1,6 +1,6 @@
 # ADR-002: Architecture and repository structure
 
-- **Status:** Accepted
+- **Status:** Accepted. Decision 4 (one repository) is superseded by [ADR-004](004-separate-api-and-web-repositories.md).
 - **Date:** 2026-11-25
 - **Diagram:** [architecture.drawio](../architecture.drawio)
 
@@ -13,7 +13,7 @@ Trackbar needs a web UI, an API that holds all business rules (money, shares, au
 1. **Modular monolith.** The backend is one NestJS application, deployed as one service. It is split into modules that follow the domain model (auth, users, clusters, expenses/shares/payments, bills, categories, and later assistant). Modules call each other through their services, never by reading each other's tables directly.
 2. **The browser calls the API directly.** Next.js renders the UI only, with no business logic. All rules and authorisation live in the API, which authenticates requests with a secure session cookie.
 3. **The worker is a separate process in the same codebase** (later). It reuses the API's modules, but runs on its own so background work never holds an HTTP request open. Events reach it through an outbox table and a queue (ADR to follow when it's built).
-4. **One repository using npm workspaces:**
+4. ~~**One repository using npm workspaces:**~~ *Superseded by ADR-004.*
    ```
    apps/web      Next.js
    apps/api      NestJS (also the worker's entry point later)

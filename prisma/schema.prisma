@@ -1,0 +1,13 @@
+// Trackbar data model. See docs/domain-model.md and docs/adr/003-prisma-orm.md.
+// Money is always integer minor units + an ISO 4217 currency code (CLAUDE.md).
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}

@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: trackbar
+      POSTGRES_PASSWORD: trackbar
+      POSTGRES_DB: trackbar
+    ports:
+      # 5433 on the host, because a local Postgres may already use 5432
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Creates the test database on first start. An existing volume won't re-run it:
+      # use `npm run db:test:create` instead.
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U trackbar -d trackbar"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:
